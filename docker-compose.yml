@@ -1,0 +1,20 @@
+services:
+  speedtest:
+    image: openspeedtest/latest
+
+    container_name: openspeedtest
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+    restart: unless-stopped
+
+  iperf3-server:
+    image: networkstatic/iperf3
+
+    container_name: iperf3-server
+    ports:
+      - "127.0.0.1:5201:5201" # generally a good idea to limit the listening interface to prevent flooding
+    command: -s # running in server mode
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
